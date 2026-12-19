@@ -1,0 +1,11 @@
+Amostragem do tempo de pouso de borboletas em flores e de variáveis que definimos que pudessem influenciar a duração do pouso  
+O que influencia o tempo de pouso de uma borboleta numa flor?
+David Arede 59558, Alisson Assis 61966, João Bogalho 64299
+Borboletário São Domingos de Rana
+5 de novembro de 2026
+Tempo de pouso (contínua), cor da flor (categórica), diâmetro da flor (contínua), se a cor da flor era igual à cor das asas da borboleta (binária) 
+Tempo que a borboleta pousou na flor durante a observação
+cor da flor em que a borboleta pousou
+diâmetro da flor em que a borboleta pousou 
+verificámos se a cor da flor era igual à cor das asas da borboleta
+120 
