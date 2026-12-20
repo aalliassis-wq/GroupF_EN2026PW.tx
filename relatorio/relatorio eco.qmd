@@ -51,6 +51,8 @@ Todos os ficheiros de dados, metadados, relatório final e código R utilizados 
 
 Nome do repositório GitHub: GroupF_EN2026PW
 
+link do repositório:<https://github.com/aalliassis-wq/GroupF_EN2026PW.tx>
+
 Descrição das variáveis recolhidas:
 
 Y – Variável resposta (contínua): Tempo de permanência da borboleta na flor onde pousou, medido em segundos.
@@ -196,11 +198,11 @@ Como alternativa, incluímos uma fotografia de uma borboleta-monarca (Danaus ple
 
 Figura 1. Borboleta-monarca (Danaus plexippus) fotografada durante a recolha de dados no Borboletário de São Domingos de Rana.
 
-![Borboleta-monarca (*Danaus plexippus*) fotografada durante a recolha de dados no Borboletário de São Domingos de Rana.](borboleta.jpg.jpeg)
+```         
+![Fotografia da borboleta](borboleta.jpg){width=5cm}
+```
 
-```{r}
-
-
+```         
 ```
 
 # References (1/20)

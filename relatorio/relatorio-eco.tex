@@ -1,0 +1,706 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else  
+    % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[top=30mm,left=20mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{5}
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={O que influencia o tempo de permanência de uma borboleta numa flor?},
+  pdfauthor={Grupo F Allisson Assis 61966, David Arede 59558, João Bogalho 64299},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{O que influencia o tempo de permanência de uma borboleta numa
+flor?}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Que fatores podem influenciar o tempo de permanência de uma
+borboleta, desde características da flor à própria preferência do
+inseto}
+\author{Grupo F Allisson Assis 61966, David Arede 59558, João Bogalho
+64299}
+\date{2026-12-20}
+
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+
+\section{Introduction (3/20)}\label{introduction-320}
+
+Neste trabalho decidimos investigar quais os fatores que podem
+influenciar o tempo de permanência de uma borboleta numa flor.
+Escolhemos este tema devido ao importante papel que estes insetos
+desempenham como polinizadores e à forma como o seu comportamento
+durante as visitas às flores pode influenciar o processo de polinização.
+
+De forma a responder à nossa questão de investigação, definimos três
+variáveis: o diâmetro da flor, a cor da flor e a correspondência entre a
+cor da flor e a cor das asas da borboleta. Estas variáveis representam
+características morfológicas e visuais que poderão influenciar a seleção
+das flores pelas borboletas, bem como o tempo que permanecem nelas
+{[}@Blackiston2011{]}.
+
+Por exemplo, o diâmetro da flor poderá estar relacionado com a
+disponibilidade de alimento, enquanto a sua cor poderá influenciar a
+atração das borboletas. A correspondência entre as cores poderá também
+estar associada a mecanismos de interação entre estes insetos e o
+ambiente.
+
+\subsection{The question (1/20)}\label{the-question-120}
+
+O que influencia o tempo de permanência de uma borboleta numa flor?
+
+\subsection{The data (1/20)}\label{the-data-120}
+
+Os ficheiros de dados entregues são:
+
+Ficheiro de dados (.xlsx): dados\_recolhidos\_120\_registos\_final.xlsx
+
+Ficheiro de metadados (.txt): Grupo F\_EN2026PW.txt
+
+Relatório final (.pdf): Relatorio\_Borboletas.pdf
+
+Todos os ficheiros de dados, metadados, relatório final e código R
+utilizados no tratamento dos dados e nas análises estatísticas estarão
+disponíveis no nosso repositório GitHub.
+
+Nome do repositório GitHub: GroupF\_EN2026PW
+
+link do
+repositório:\url{https://github.com/aalliassis-wq/GroupF_EN2026PW.tx}
+
+Descrição das variáveis recolhidas:
+
+Y -- Variável resposta (contínua): Tempo de permanência da borboleta na
+flor onde pousou, medido em segundos.
+
+X1 -- Variável explicativa (binária): Indica se a cor da flor
+corresponde à cor das asas da borboleta, distinguindo duas situações:
+correspondência ou ausência de correspondência entre as cores.
+
+X2 -- Variável explicativa (categórica): Cor da flor na qual a borboleta
+pousou.
+
+X3 -- Variável explicativa (contínua): Diâmetro da flor na qual a
+borboleta pousou, medido em centímetros.
+
+\section{Methods (3/20)}\label{methods-320}
+
+O trabalho foi realizado no Borboletário de São Domingos de Rana, onde
+os locais de amostragem foram escolhidos aleatoriamente, de modo a
+reduzir possíveis enviesamentos na recolha de dados.
+
+As borboletas observadas pertenciam todas à espécie Danaus plexippus
+(borboleta-monarca), uma vez que esta era a única espécie presente no
+borboletário durante o período de recolha.
+
+Foram realizadas 120 observações, cada uma com uma duração máxima de
+dois minutos. Durante este período, cronometrámos o tempo que cada
+borboleta permanecia pousada numa flor. Após a saída da borboleta,
+medimos o diâmetro da flor, registámos a sua cor e verificámos se esta
+correspondia à cor das asas da borboleta observada. Todas as flores
+utilizadas pertenciam à mesma espécie, de modo a controlar possíveis
+diferenças associadas à espécie de flor.
+
+A escolha do número de observações teve em consideração a existência de
+aproximadamente 140 indivíduos no borboletário. Procurámos reduzir a
+possibilidade de observar repetidamente os mesmos indivíduos. No
+entanto, como não foi possível identificar individualmente as
+borboletas, não conseguimos garantir que todas as observações
+correspondiam a indivíduos diferentes.
+
+Posteriormente, analisámos os dados no programa R. Para explorar a
+relação entre a cor da flor e o tempo de permanência, elaborámos um
+boxplot e aplicámos o teste de Kruskal-Wallis. Realizámos também
+comparações par a par através do teste de Wilcoxon, com correção de
+Benjamini-Hochberg. Para analisar a relação entre o diâmetro da flor e o
+tempo de permanência, elaborámos um gráfico de dispersão com uma reta de
+regressão linear e aplicámos o teste de correlação de Pearson. Por fim,
+para explorar a relação entre a correspondência das cores e o tempo de
+permanência, elaborámos um boxplot e aplicámos o teste de Wilcoxon.
+
+\subsection{Read the data in (1/20)}\label{read-the-data-in-120}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(readxl)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Warning: package 'readxl' was built under R version 4.4.3
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dadosb }\OtherTok{\textless{}{-}} \FunctionTok{read\_excel}\NormalTok{(}\StringTok{"dados\_recolhidos\_120\_registos\_final (2) (1).xlsx"}\NormalTok{)}
+
+\FunctionTok{head}\NormalTok{(dadosb)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 6 x 5
+    N.º `Tempo (s)` Cor     `Medida (cm)` binaria
+  <dbl>       <dbl> <chr>           <dbl> <chr>  
+1     1        3.62 Amarelo           1.5 não    
+2     2       40.3  Amarelo           5   não    
+3     3       28.6  Branco            3.7 não    
+4     4       23.8  Rosa              4.1 não    
+5     5       23.7  Branco            3.4 não    
+6     6      120    Branco            3.4 não    
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{str}\NormalTok{(dadosb)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+tibble [120 x 5] (S3: tbl_df/tbl/data.frame)
+ $ N.º        : num [1:120] 1 2 3 4 5 6 7 8 9 10 ...
+ $ Tempo (s)  : num [1:120] 3.62 40.3 28.62 23.84 23.68 ...
+ $ Cor        : chr [1:120] "Amarelo" "Amarelo" "Branco" "Rosa" ...
+ $ Medida (cm): num [1:120] 1.5 5 3.7 4.1 3.4 3.4 3.1 5.5 1.9 1.7 ...
+ $ binaria    : chr [1:120] "não" "não" "não" "não" ...
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(dadosb)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+      N.º           Tempo (s)          Cor             Medida (cm)   
+ Min.   :  1.00   Min.   :  1.13   Length:120         Min.   :1.000  
+ 1st Qu.: 30.75   1st Qu.: 23.00   Class :character   1st Qu.:2.600  
+ Median : 60.50   Median : 36.15   Mode  :character   Median :3.500  
+ Mean   : 60.50   Mean   : 46.46                      Mean   :3.541  
+ 3rd Qu.: 90.25   3rd Qu.: 61.25                      3rd Qu.:4.225  
+ Max.   :120.00   Max.   :120.00                      Max.   :7.000  
+   binaria         
+ Length:120        
+ Class :character  
+ Mode  :character  
+                   
+                   
+                   
+\end{verbatim}
+
+\section{Exploratory Data Analysis
+(4/20)}\label{exploratory-data-analysis-420}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 1. Resumo estatístico dos dados}
+\FunctionTok{summary}\NormalTok{(dadosb)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+      N.º           Tempo (s)          Cor             Medida (cm)   
+ Min.   :  1.00   Min.   :  1.13   Length:120         Min.   :1.000  
+ 1st Qu.: 30.75   1st Qu.: 23.00   Class :character   1st Qu.:2.600  
+ Median : 60.50   Median : 36.15   Mode  :character   Median :3.500  
+ Mean   : 60.50   Mean   : 46.46                      Mean   :3.541  
+ 3rd Qu.: 90.25   3rd Qu.: 61.25                      3rd Qu.:4.225  
+ Max.   :120.00   Max.   :120.00                      Max.   :7.000  
+   binaria         
+ Length:120        
+ Class :character  
+ Mode  :character  
+                   
+                   
+                   
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 2. Número de observações para cada cor de flor}
+\FunctionTok{sum}\NormalTok{(dadosb}\SpecialCharTok{$}\NormalTok{Cor }\SpecialCharTok{==} \StringTok{"Laranja"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 21
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sum}\NormalTok{(dadosb}\SpecialCharTok{$}\NormalTok{Cor }\SpecialCharTok{==} \StringTok{"Rosa"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 30
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sum}\NormalTok{(dadosb}\SpecialCharTok{$}\NormalTok{Cor }\SpecialCharTok{==} \StringTok{"Amarelo"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 25
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sum}\NormalTok{(dadosb}\SpecialCharTok{$}\NormalTok{Cor }\SpecialCharTok{==} \StringTok{"Branco"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 44
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 3. Número de observações por correspondência de cores}
+\FunctionTok{table}\NormalTok{(dadosb}\SpecialCharTok{$}\NormalTok{binaria)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+não sim 
+ 99  21 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 4. Gráfico Y \textasciitilde{} X1: Tempo de permanência e correspondência das cores}
+\FunctionTok{boxplot}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Tempo (s)}\StringTok{\textasciigrave{}} \SpecialCharTok{\textasciitilde{}}\NormalTok{ binaria,}
+        \AttributeTok{data =}\NormalTok{ dadosb,}
+        \AttributeTok{main =} \StringTok{"Tempo de permanência segundo a correspondência das cores"}\NormalTok{,}
+        \AttributeTok{xlab =} \StringTok{"Correspondência entre a cor da flor e das asas"}\NormalTok{,}
+        \AttributeTok{ylab =} \StringTok{"Tempo de permanência (s)"}\NormalTok{,}
+        \AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"lightblue"}\NormalTok{, }\StringTok{"lightpink"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{relatorio-eco_files/figure-pdf/unnamed-chunk-1-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Medianas por correspondência de cores}
+\FunctionTok{aggregate}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Tempo (s)}\StringTok{\textasciigrave{}} \SpecialCharTok{\textasciitilde{}}\NormalTok{ binaria,}
+          \AttributeTok{data =}\NormalTok{ dadosb,}
+          \AttributeTok{FUN =}\NormalTok{ median)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  binaria Tempo (s)
+1     não        30
+2     sim        98
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 5. Gráfico Y \textasciitilde{} X2: Tempo de permanência e cor da flor}
+\FunctionTok{boxplot}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Tempo (s)}\StringTok{\textasciigrave{}} \SpecialCharTok{\textasciitilde{}}\NormalTok{ Cor,}
+        \AttributeTok{data =}\NormalTok{ dadosb,}
+        \AttributeTok{main =} \StringTok{"Tempo de permanência segundo a cor da flor"}\NormalTok{,}
+        \AttributeTok{xlab =} \StringTok{"Cor da flor"}\NormalTok{,}
+        \AttributeTok{ylab =} \StringTok{"Tempo de permanência (s)"}\NormalTok{,}
+        \AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"yellow"}\NormalTok{, }\StringTok{"white"}\NormalTok{, }\StringTok{"orange"}\NormalTok{, }\StringTok{"pink"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{relatorio-eco_files/figure-pdf/unnamed-chunk-1-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Medianas por cor da flor}
+\FunctionTok{aggregate}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Tempo (s)}\StringTok{\textasciigrave{}} \SpecialCharTok{\textasciitilde{}}\NormalTok{ Cor,}
+          \AttributeTok{data =}\NormalTok{ dadosb,}
+          \AttributeTok{FUN =}\NormalTok{ median)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+      Cor Tempo (s)
+1 Amarelo    27.000
+2  Branco    31.935
+3 Laranja    98.000
+4    Rosa    30.000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Teste de Kruskal{-}Wallis}
+\FunctionTok{kruskal.test}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Tempo (s)}\StringTok{\textasciigrave{}} \SpecialCharTok{\textasciitilde{}}\NormalTok{ Cor, }\AttributeTok{data =}\NormalTok{ dadosb)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Kruskal-Wallis rank sum test
+
+data:  Tempo (s) by Cor
+Kruskal-Wallis chi-squared = 33.597, df = 3, p-value = 2.41e-07
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Comparações par a par entre as cores}
+\FunctionTok{pairwise.wilcox.test}\NormalTok{(}
+  \AttributeTok{x =}\NormalTok{ dadosb}\SpecialCharTok{$}\StringTok{\textasciigrave{}}\AttributeTok{Tempo (s)}\StringTok{\textasciigrave{}}\NormalTok{,}
+  \AttributeTok{g =}\NormalTok{ dadosb}\SpecialCharTok{$}\NormalTok{Cor,}
+  \AttributeTok{p.adjust.method =} \StringTok{"BH"}\NormalTok{,}
+  \AttributeTok{exact =} \ConstantTok{FALSE}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+    Pairwise comparisons using Wilcoxon rank sum test with continuity correction 
+
+data:  dadosb$`Tempo (s)` and dadosb$Cor 
+
+        Amarelo Branco  Laranja
+Branco  0.93    -       -      
+Laranja 2.6e-06 2.5e-06 -      
+Rosa    0.93    0.95    2.6e-06
+
+P value adjustment method: BH 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 6. Gráfico Y \textasciitilde{} X3: Tempo de permanência e diâmetro da flor}
+\FunctionTok{plot}\NormalTok{(dadosb}\SpecialCharTok{$}\StringTok{\textasciigrave{}}\AttributeTok{Medida (cm)}\StringTok{\textasciigrave{}}\NormalTok{,}
+\NormalTok{     dadosb}\SpecialCharTok{$}\StringTok{\textasciigrave{}}\AttributeTok{Tempo (s)}\StringTok{\textasciigrave{}}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Tempo de permanência em função do diâmetro da flor"}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Diâmetro da flor (cm)"}\NormalTok{,}
+     \AttributeTok{ylab =} \StringTok{"Tempo de permanência (s)"}\NormalTok{,}
+     \AttributeTok{pch =} \DecValTok{19}\NormalTok{,}
+     \AttributeTok{col =} \StringTok{"blue"}\NormalTok{)}
+
+
+\CommentTok{\# Linha de tendência}
+\FunctionTok{abline}\NormalTok{(}\FunctionTok{lm}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Tempo (s)}\StringTok{\textasciigrave{}} \SpecialCharTok{\textasciitilde{}} \StringTok{\textasciigrave{}}\AttributeTok{Medida (cm)}\StringTok{\textasciigrave{}}\NormalTok{, }\AttributeTok{data =}\NormalTok{ dadosb),}
+       \AttributeTok{col =} \StringTok{"red"}\NormalTok{,}
+       \AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{relatorio-eco_files/figure-pdf/unnamed-chunk-1-3.pdf}
+
+\section{Discussion (4/20)}\label{discussion-420}
+
+No primeiro boxplot, observámos que o tempo de permanência nas flores
+laranja apresentava uma mediana diferente da observada nas restantes
+cores. As comparações par a par através do teste de Wilcoxon
+identificaram diferenças estatisticamente significativas entre algumas
+cores. A cor das flores poderá funcionar como um estímulo visual na
+localização de fontes de alimento, sendo este um fator estudado no
+comportamento alimentar das borboletas {[}@Sinha2023{]}.
+
+No gráfico de dispersão, observámos uma tendência positiva entre o
+diâmetro da flor e o tempo de permanência, embora existisse uma
+dispersão considerável dos dados. A correlação de Pearson foi positiva e
+fraca, mas estatisticamente significativa. O valor de R² = 0,076 indica
+que o modelo linear explica apenas 7,6\% da variação observada,
+sugerindo que outros fatores também poderão influenciar este
+comportamento.
+
+Relativamente à variável binária, pretendíamos avaliar se a
+correspondência entre a cor da flor e a cor das asas influenciava o
+tempo de permanência. No entanto, como apenas observámos indivíduos da
+espécie \emph{Danaus plexippus}, esta variável acabou por distinguir
+essencialmente as flores laranja das restantes. Assim, não foi possível
+avaliar de forma independente o efeito da correspondência entre as cores
+{[}@Blackiston2011{]}.
+
+Durante a amostragem, observámos que as borboletas passavam grande parte
+do tempo a alimentar-se de néctar e apresentavam pouca mobilidade. A
+temperatura do ar poderá ter influenciado o seu comportamento, embora
+não tenha sido medida. A termorregulação é importante na biologia da
+borboleta-monarca {[}@Masters1988{]}, pelo que a temperatura constitui
+uma possível variável a considerar em estudos futuros.
+
+\subsection{Answering the question
+(1/20)}\label{answering-the-question-120}
+
+Consideramos que os nossos dados forneceram alguma informação relevante
+para responder à nossa questão de investigação, embora não tenham
+permitido explicá-la por completo.
+
+Identificámos uma correlação positiva fraca entre o diâmetro da flor e o
+tempo de permanência da borboleta. Tendo em conta que, durante a
+amostragem, observámos que as borboletas passavam grande parte do tempo
+a alimentar-se de néctar, colocamos a hipótese de que flores maiores
+possam disponibilizar uma maior quantidade de alimento, o que poderá
+contribuir para explicar esta relação. No entanto, esta hipótese não foi
+diretamente testada.
+
+Relativamente à cor da flor e à correspondência entre esta e a cor das
+asas, encontrámos diferenças no tempo de permanência, mas não
+conseguimos determinar os mecanismos responsáveis por essas diferenças.
+Uma possível explicação poderá estar relacionada com preferências por
+determinadas cores, como a preferência por flores laranja descrita em
+estudos sobre o comportamento alimentar de borboletas {[}@Sinha2023{]}.
+Estes resultados são compatíveis com algumas das nossas observações,
+embora não permitam confirmar uma preferência inata na espécie estudada.
+
+\subsection{If repeating the work
+(1/20)}\label{if-repeating-the-work-120}
+
+Se no futuro repetíssemos este projeto procuraríamos realizá-lo noutra
+época do ano, provavelmente no verão, em que pudéssemos observar um
+maior número de indivíduos e espécies no borboletário realizando uma
+maior amostragem que nos permitiria tirar melhores conclusões. Realizar
+o trabalho numa época mais quente também iria afetar a atividade das
+borboletas o que nos poderia dar resultados diferentes quanto ao tempo
+de pouso das borboletas e que seriam mais próximos da realidade da
+borboleta durante a sua fase de vida adulta do que os nossos resultados
+deste trabalho cuja amostragem se deu no final do outono. Também iríamos
+tentar medir a relação entre a quantidade de alimento disponível na flor
+em que o indivíduo pousa e o tempo que fica pousado já que nas nossas
+observações este pareceu ser o fator que mais influenciou o tempo de
+pouso da borboleta.
+
+Para além disso procuraríamos explicar melhor a diferença de tempo de
+pouso em flores laranja quando comparada com as outras cores e
+poderíamos inspirar-nos nos métodos utilizados no artigo que
+referenciámos no qual os investigadores explicam que cores diferentes
+podem influenciar o tempo que as borboletas demoram a alimentar-se
+influenciando dessa forma o tempo de pouso
+
+\section{Data collection}\label{data-collection}
+
+Durante a recolha de dados, não foram tiradas fotografias dos elementos
+do grupo a realizar o trabalho de campo, uma vez que não tínhamos
+conhecimento de que estas seriam necessárias para o relatório. Além
+disso, como os membros do grupo residem longe do Borboletário de São
+Domingos de Rana, foi difícil organizar um momento para realizar uma
+fotografia conjunta no local.
+
+Como alternativa, incluímos uma fotografia de uma borboleta-monarca
+(Danaus plexippus), tirada durante o período de amostragem, como registo
+visual da atividade de recolha de dados.
+
+Figura 1. Borboleta-monarca (Danaus plexippus) fotografada durante a
+recolha de dados no Borboletário de São Domingos de Rana.
+
+\begin{verbatim}
+![](borboleta.jpg){width=5cm} 
+\end{verbatim}
+
+\begin{verbatim}
+\end{verbatim}
+
+\section{References (1/20)}\label{references-120}
+
+\begin{verbatim}
+Blackiston, D., Briscoe, A. D., & Weiss, M. R. (2011). Color vision and learning in the monarch butterfly, Danaus plexippus (Nymphalidae). Journal of Experimental Biology, 214(3), 509–520. https://doi.org/10.1242/jeb.048728
+
+Masters, A. R., Malcolm, S. B., & Brower, L. P. (1988). Monarch Butterfly (Danaus Plexippus) Thermoregulatory Behavior and Adaptations for Overwintering in Mexico. Ecology, 69(2), 458–467. https://doi.org/10.2307/1940444
+
+Sinha, S. K., Dolai, A., Roy, A. B., Manna, S., & Das, A. (2023). The Flower Colour Influences Spontaneous Nectaring in Butterflies: a Case Study with Twenty Subtropical Butterflies. Neotropical Entomology, 52(6), 1027–1040. https://doi.org/10.1007/s13744-023-01086-6
+\end{verbatim}
+
+
+
+
+\end{document}
