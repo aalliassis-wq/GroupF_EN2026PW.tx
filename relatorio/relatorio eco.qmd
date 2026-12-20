@@ -1,0 +1,214 @@
+---
+title: "O que influencia o tempo de permanência de uma borboleta numa flor?"
+subtitle: "Que fatores podem influenciar o tempo de permanência de uma borboleta, desde características da flor à própria preferência do inseto"
+author: " Grupo F Allisson Assis 61966, David Arede 59558, João Bogalho 64299"
+date: "20 December 2026"
+toc: true
+number-sections: true
+colorlinks: true
+format:
+  html:
+    code-fold: true
+    html-math-method: katex
+    self-contained: true
+  pdf:
+    geometry:
+      - top=30mm
+      - left=20mm
+  docx: default
+editor: visual
+csl: mee.csl
+bibliography: ENrefs.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Introduction (3/20)
+
+Neste trabalho decidimos investigar quais os fatores que podem influenciar o tempo de permanência de uma borboleta numa flor. Escolhemos este tema devido ao importante papel que estes insetos desempenham como polinizadores e à forma como o seu comportamento durante as visitas às flores pode influenciar o processo de polinização.
+
+De forma a responder à nossa questão de investigação, definimos três variáveis: o diâmetro da flor, a cor da flor e a correspondência entre a cor da flor e a cor das asas da borboleta. Estas variáveis representam características morfológicas e visuais que poderão influenciar a seleção das flores pelas borboletas, bem como o tempo que permanecem nelas \[\@Blackiston2011\].
+
+Por exemplo, o diâmetro da flor poderá estar relacionado com a disponibilidade de alimento, enquanto a sua cor poderá influenciar a atração das borboletas. A correspondência entre as cores poderá também estar associada a mecanismos de interação entre estes insetos e o ambiente.
+
+## The question (1/20)
+
+O que influencia o tempo de permanência de uma borboleta numa flor?
+
+## The data (1/20)
+
+Os ficheiros de dados entregues são:
+
+Ficheiro de dados (.xlsx): dados_recolhidos_120_registos_final.xlsx
+
+Ficheiro de metadados (.txt): Grupo F_EN2026PW.txt
+
+Relatório final (.pdf): Relatorio_Borboletas.pdf
+
+Todos os ficheiros de dados, metadados, relatório final e código R utilizados no tratamento dos dados e nas análises estatísticas estarão disponíveis no nosso repositório GitHub.
+
+Nome do repositório GitHub: GroupF_EN2026PW
+
+Descrição das variáveis recolhidas:
+
+Y – Variável resposta (contínua): Tempo de permanência da borboleta na flor onde pousou, medido em segundos.
+
+X1 – Variável explicativa (binária): Indica se a cor da flor corresponde à cor das asas da borboleta, distinguindo duas situações: correspondência ou ausência de correspondência entre as cores.
+
+X2 – Variável explicativa (categórica): Cor da flor na qual a borboleta pousou.
+
+X3 – Variável explicativa (contínua): Diâmetro da flor na qual a borboleta pousou, medido em centímetros.
+
+# Methods (3/20)
+
+O trabalho foi realizado no Borboletário de São Domingos de Rana, onde os locais de amostragem foram escolhidos aleatoriamente, de modo a reduzir possíveis enviesamentos na recolha de dados.
+
+As borboletas observadas pertenciam todas à espécie Danaus plexippus (borboleta-monarca), uma vez que esta era a única espécie presente no borboletário durante o período de recolha.
+
+Foram realizadas 120 observações, cada uma com uma duração máxima de dois minutos. Durante este período, cronometrámos o tempo que cada borboleta permanecia pousada numa flor. Após a saída da borboleta, medimos o diâmetro da flor, registámos a sua cor e verificámos se esta correspondia à cor das asas da borboleta observada. Todas as flores utilizadas pertenciam à mesma espécie, de modo a controlar possíveis diferenças associadas à espécie de flor.
+
+A escolha do número de observações teve em consideração a existência de aproximadamente 140 indivíduos no borboletário. Procurámos reduzir a possibilidade de observar repetidamente os mesmos indivíduos. No entanto, como não foi possível identificar individualmente as borboletas, não conseguimos garantir que todas as observações correspondiam a indivíduos diferentes.
+
+Posteriormente, analisámos os dados no programa R. Para explorar a relação entre a cor da flor e o tempo de permanência, elaborámos um boxplot e aplicámos o teste de Kruskal-Wallis. Realizámos também comparações par a par através do teste de Wilcoxon, com correção de Benjamini-Hochberg. Para analisar a relação entre o diâmetro da flor e o tempo de permanência, elaborámos um gráfico de dispersão com uma reta de regressão linear e aplicámos o teste de correlação de Pearson. Por fim, para explorar a relação entre a correspondência das cores e o tempo de permanência, elaborámos um boxplot e aplicámos o teste de Wilcoxon.
+
+## Read the data in (1/20)
+
+```{r importar}
+
+library(readxl)
+
+dadosb <- read_excel("dados_recolhidos_120_registos_final (2) (1).xlsx")
+
+head(dadosb)
+str(dadosb)
+summary(dadosb)
+```
+
+# Exploratory Data Analysis (4/20)
+
+```{r}
+
+# 1. Resumo estatístico dos dados
+summary(dadosb)
+
+
+# 2. Número de observações para cada cor de flor
+sum(dadosb$Cor == "Laranja")
+sum(dadosb$Cor == "Rosa")
+sum(dadosb$Cor == "Amarelo")
+sum(dadosb$Cor == "Branco")
+
+
+# 3. Número de observações por correspondência de cores
+table(dadosb$binaria)
+
+
+# 4. Gráfico Y ~ X1: Tempo de permanência e correspondência das cores
+boxplot(`Tempo (s)` ~ binaria,
+        data = dadosb,
+        main = "Tempo de permanência segundo a correspondência das cores",
+        xlab = "Correspondência entre a cor da flor e das asas",
+        ylab = "Tempo de permanência (s)",
+        col = c("lightblue", "lightpink"))
+
+
+# Medianas por correspondência de cores
+aggregate(`Tempo (s)` ~ binaria,
+          data = dadosb,
+          FUN = median)
+
+
+# 5. Gráfico Y ~ X2: Tempo de permanência e cor da flor
+boxplot(`Tempo (s)` ~ Cor,
+        data = dadosb,
+        main = "Tempo de permanência segundo a cor da flor",
+        xlab = "Cor da flor",
+        ylab = "Tempo de permanência (s)",
+        col = c("yellow", "white", "orange", "pink"))
+
+
+# Medianas por cor da flor
+aggregate(`Tempo (s)` ~ Cor,
+          data = dadosb,
+          FUN = median)
+
+
+# Teste de Kruskal-Wallis
+kruskal.test(`Tempo (s)` ~ Cor, data = dadosb)
+
+
+# Comparações par a par entre as cores
+pairwise.wilcox.test(
+  x = dadosb$`Tempo (s)`,
+  g = dadosb$Cor,
+  p.adjust.method = "BH",
+  exact = FALSE
+)
+
+
+# 6. Gráfico Y ~ X3: Tempo de permanência e diâmetro da flor
+plot(dadosb$`Medida (cm)`,
+     dadosb$`Tempo (s)`,
+     main = "Tempo de permanência em função do diâmetro da flor",
+     xlab = "Diâmetro da flor (cm)",
+     ylab = "Tempo de permanência (s)",
+     pch = 19,
+     col = "blue")
+
+
+# Linha de tendência
+abline(lm(`Tempo (s)` ~ `Medida (cm)`, data = dadosb),
+       col = "red",
+       lwd = 2)
+```
+
+# Discussion (4/20)
+
+No primeiro boxplot, observámos que o tempo de permanência nas flores laranja apresentava uma mediana diferente da observada nas restantes cores. As comparações par a par através do teste de Wilcoxon identificaram diferenças estatisticamente significativas entre algumas cores. A cor das flores poderá funcionar como um estímulo visual na localização de fontes de alimento, sendo este um fator estudado no comportamento alimentar das borboletas \[\@Sinha2023\].
+
+No gráfico de dispersão, observámos uma tendência positiva entre o diâmetro da flor e o tempo de permanência, embora existisse uma dispersão considerável dos dados. A correlação de Pearson foi positiva e fraca, mas estatisticamente significativa. O valor de R² = 0,076 indica que o modelo linear explica apenas 7,6% da variação observada, sugerindo que outros fatores também poderão influenciar este comportamento.
+
+Relativamente à variável binária, pretendíamos avaliar se a correspondência entre a cor da flor e a cor das asas influenciava o tempo de permanência. No entanto, como apenas observámos indivíduos da espécie *Danaus plexippus*, esta variável acabou por distinguir essencialmente as flores laranja das restantes. Assim, não foi possível avaliar de forma independente o efeito da correspondência entre as cores \[\@Blackiston2011\].
+
+Durante a amostragem, observámos que as borboletas passavam grande parte do tempo a alimentar-se de néctar e apresentavam pouca mobilidade. A temperatura do ar poderá ter influenciado o seu comportamento, embora não tenha sido medida. A termorregulação é importante na biologia da borboleta-monarca \[\@Masters1988\], pelo que a temperatura constitui uma possível variável a considerar em estudos futuros.
+
+## Answering the question (1/20)
+
+Consideramos que os nossos dados forneceram alguma informação relevante para responder à nossa questão de investigação, embora não tenham permitido explicá-la por completo.
+
+Identificámos uma correlação positiva fraca entre o diâmetro da flor e o tempo de permanência da borboleta. Tendo em conta que, durante a amostragem, observámos que as borboletas passavam grande parte do tempo a alimentar-se de néctar, colocamos a hipótese de que flores maiores possam disponibilizar uma maior quantidade de alimento, o que poderá contribuir para explicar esta relação. No entanto, esta hipótese não foi diretamente testada.
+
+Relativamente à cor da flor e à correspondência entre esta e a cor das asas, encontrámos diferenças no tempo de permanência, mas não conseguimos determinar os mecanismos responsáveis por essas diferenças. Uma possível explicação poderá estar relacionada com preferências por determinadas cores, como a preferência por flores laranja descrita em estudos sobre o comportamento alimentar de borboletas \[\@Sinha2023\]. Estes resultados são compatíveis com algumas das nossas observações, embora não permitam confirmar uma preferência inata na espécie estudada.
+
+## If repeating the work (1/20)
+
+Se no futuro repetíssemos este projeto procuraríamos realizá-lo noutra época do ano, provavelmente no verão, em que pudéssemos observar um maior número de indivíduos e espécies no borboletário realizando uma maior amostragem que nos permitiria tirar melhores conclusões. Realizar o trabalho numa época mais quente também iria afetar a atividade das borboletas o que nos poderia dar resultados diferentes quanto ao tempo de pouso das borboletas e que seriam mais próximos da realidade da borboleta durante a sua fase de vida adulta do que os nossos resultados deste trabalho cuja amostragem se deu no final do outono. Também iríamos tentar medir a relação entre a quantidade de alimento disponível na flor em que o indivíduo pousa e o tempo que fica pousado já que nas nossas observações este pareceu ser o fator que mais influenciou o tempo de pouso da borboleta.
+
+Para além disso procuraríamos explicar melhor a diferença de tempo de pouso em flores laranja quando comparada com as outras cores e poderíamos inspirar-nos nos métodos utilizados no artigo que referenciámos no qual os investigadores explicam que cores diferentes podem influenciar o tempo que as borboletas demoram a alimentar-se influenciando dessa forma o tempo de pouso
+
+# Data collection
+
+Durante a recolha de dados, não foram tiradas fotografias dos elementos do grupo a realizar o trabalho de campo, uma vez que não tínhamos conhecimento de que estas seriam necessárias para o relatório. Além disso, como os membros do grupo residem longe do Borboletário de São Domingos de Rana, foi difícil organizar um momento para realizar uma fotografia conjunta no local.
+
+Como alternativa, incluímos uma fotografia de uma borboleta-monarca (Danaus plexippus), tirada durante o período de amostragem, como registo visual da atividade de recolha de dados.
+
+Figura 1. Borboleta-monarca (Danaus plexippus) fotografada durante a recolha de dados no Borboletário de São Domingos de Rana.
+
+![Borboleta-monarca (*Danaus plexippus*) fotografada durante a recolha de dados no Borboletário de São Domingos de Rana.](borboleta.jpg.jpeg)
+
+```{r}
+
+
+```
+
+# References (1/20)
+
+```         
+Blackiston, D., Briscoe, A. D., & Weiss, M. R. (2011). Color vision and learning in the monarch butterfly, Danaus plexippus (Nymphalidae). Journal of Experimental Biology, 214(3), 509–520. https://doi.org/10.1242/jeb.048728
+
+Masters, A. R., Malcolm, S. B., & Brower, L. P. (1988). Monarch Butterfly (Danaus Plexippus) Thermoregulatory Behavior and Adaptations for Overwintering in Mexico. Ecology, 69(2), 458–467. https://doi.org/10.2307/1940444
+
+Sinha, S. K., Dolai, A., Roy, A. B., Manna, S., & Das, A. (2023). The Flower Colour Influences Spontaneous Nectaring in Butterflies: a Case Study with Twenty Subtropical Butterflies. Neotropical Entomology, 52(6), 1027–1040. https://doi.org/10.1007/s13744-023-01086-6
+```
